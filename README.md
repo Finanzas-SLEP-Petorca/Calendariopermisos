@@ -1,4 +1,4 @@
-# Calendario de Permisos — Finanzas SLEP Petorca
+# Calendario Permisos Subdepartamento de Finanzas — SLEP Petorca
 
 Aplicación web colaborativa en tiempo real para gestionar permisos, feriados legales y licencias del Subdepartamento de Finanzas del Servicio Local de Educación Pública de Petorca.
 
@@ -30,13 +30,13 @@ Es un calendario compartido donde todos los integrantes del equipo pueden regist
 
 ## Funcionalidades
 
-- Vista de calendario mensual con navegación por los 12 meses de 2026.
+- Vista de calendario mensual para 2026 y 2027: selector de año en el encabezado y navegación continua entre meses (de diciembre 2026 pasa a enero 2027).
 - Registro de ausencias por tipo: Feriado Legal, Permiso Administrativo, Licencia Médica, Compensación, Otro.
 - Asignación de reemplazo por ausencia, visible directamente en la celda del día.
 - Detección automática de conflictos cuando 2 o más personas están ausentes el mismo día (celda roja con ⚠).
-- Feriados nacionales de Chile 2026 precargados.
+- Feriados nacionales de Chile 2026 y 2027 precargados.
 - Filtro por persona en el sidebar.
-- Resumen anual de ausencias por persona.
+- Resumen anual de ausencias por persona (del año seleccionado).
 - Panel de próximas ausencias (siguientes 30 días).
 - Indicador de sincronización en tiempo real con nombre del último editor.
 - Impresión del calendario mensual (horizontal).
