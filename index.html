@@ -26,12 +26,14 @@
     body:not(.print-list-mode) .screen-calendar { display: block !important; }
     body.print-list-mode .screen-calendar { display: none !important; }
     body.print-list-mode .print-list-view { display: block !important; }
-    body.print-list-mode @page { size: portrait; }
+    body.print-list-mode .print-only { display: none !important; }
     .print-table { width: 100%; border-collapse: collapse; font-size: 11px; }
     .print-table th, .print-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: top; }
     .print-table th { background: #f1f5f9; font-weight: 600; }
-    .print-month-section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 16px; }
-    .print-month-section h3 { font-size: 13px; font-weight: 700; background: #1e293b; color: white; padding: 4px 8px; margin: 0 0 4px; }
+    .print-month-section { margin-bottom: 16px; }
+    .print-table thead { display: table-header-group; }
+    .print-table tr { break-inside: avoid; page-break-inside: avoid; }
+    .print-month-section h3 { break-after: avoid; page-break-after: avoid; font-size: 13px; font-weight: 700; background: #1e293b; color: white; padding: 4px 8px; margin: 0 0 4px; }
   }
   .scroll-thin::-webkit-scrollbar { width: 6px; }
   .scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
@@ -1406,9 +1408,15 @@ document.getElementById('print-cal-btn').addEventListener('click', () => {
 function printList(onlyMonth) {
   renderPrintList(onlyMonth);
   document.body.classList.add('print-list-mode');
+  // Los listados se imprimen en vertical (el calendario usa horizontal)
+  const pageStyle = document.createElement('style');
+  pageStyle.id = 'print-list-page';
+  pageStyle.textContent = '@page { size: portrait; margin: 1.2cm; }';
+  document.head.appendChild(pageStyle);
   setTimeout(() => {
     window.print();
     setTimeout(() => {
+      pageStyle.remove();
       document.body.classList.remove('print-list-mode');
       renderPrintList();
     }, 500);
