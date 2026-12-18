@@ -40,6 +40,7 @@ Es un calendario compartido donde todos los integrantes del equipo pueden regist
 - Panel de próximas ausencias (siguientes 30 días).
 - Indicador de sincronización en tiempo real con nombre del último editor.
 - Impresión del calendario mensual (horizontal).
+- Impresión del listado mensual (📄 Lista mensual) del mes que se está viendo, en formato tabular (vertical).
 - Impresión del listado anual tabular agrupado por mes (vertical).
 - Exportar e importar respaldo en formato JSON.
 - Funciona sin conexión (los cambios se sincronizan al reconectar).

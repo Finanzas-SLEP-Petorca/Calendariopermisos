@@ -101,6 +101,7 @@
         <button id="next-month" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-md text-sm font-medium">→</button>
         <button id="today-btn" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-sm font-medium ml-2">Hoy</button>
         <button id="print-cal-btn" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-md text-sm font-medium ml-2">🖨️ Calendario</button>
+        <button id="print-month-list-btn" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-md text-sm font-medium" title="Imprimir el listado del mes que se está viendo">📄 Lista mensual</button>
         <button id="print-list-btn" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-md text-sm font-medium">📋 Lista anual</button>
         <button id="compensacion-report-btn" class="px-3 py-1.5 bg-violet-100 hover:bg-violet-200 text-violet-700 rounded-md text-sm font-medium">📊 Horas comp.</button>
         <!-- USER INFO -->
@@ -180,7 +181,7 @@
       <!-- LIST VIEW (solo visible al imprimir en modo lista) -->
       <div class="print-list-view">
         <div class="text-center border-b-2 border-slate-800 pb-2 mb-4">
-          <h1 class="text-2xl font-bold text-slate-900">Listado Anual de Ausencias <span class="year-label">2026</span></h1>
+          <h1 class="text-2xl font-bold text-slate-900"><span id="print-list-title">Listado Anual de Ausencias 2026</span></h1>
           <p class="text-sm text-slate-700 mt-1">Permisos, Feriados Legales y Licencias por mes</p>
           <p class="text-xs text-slate-600">Subdepartamento de Finanzas — Servicio Local de Educación Pública de Petorca</p>
           <p id="print-list-date" class="text-[10px] text-slate-500 mt-1">Generado: —</p>
@@ -948,9 +949,11 @@ function renderAll() {
   renderPrintList();
 }
 
-function renderPrintList() {
+// onlyMonth: índice 0-11 para listado mensual; sin valor = listado anual
+function renderPrintList(onlyMonth) {
   const container = document.getElementById('print-list-content');
   if (!container) return;
+  const isMonthly = Number.isInteger(onlyMonth);
 
   const printListDate = document.getElementById('print-list-date');
   if (printListDate) {
@@ -959,6 +962,12 @@ function renderPrintList() {
   }
 
   const YEAR = state.currentYear;
+  const listTitle = document.getElementById('print-list-title');
+  if (listTitle) {
+    listTitle.textContent = isMonthly
+      ? `Listado Mensual de Ausencias — ${MONTHS[onlyMonth]} ${YEAR}`
+      : `Listado Anual de Ausencias ${YEAR}`;
+  }
   const allRows = [];
   eventsOfYear(YEAR).forEach(ev => {
     allRows.push({ date: ev.date, kind: 'event', event: ev });
@@ -978,7 +987,8 @@ function renderPrintList() {
   const DAYS_ES = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
   let html = '';
 
-  for (let m = 0; m < 12; m++) {
+  const monthsToShow = isMonthly ? [onlyMonth] : [...Array(12).keys()];
+  for (const m of monthsToShow) {
     const monthKey = `${YEAR}-${String(m+1).padStart(2,'0')}`;
     const rows = byMonth[monthKey] || [];
     html += `<div class="print-month-section">`;
@@ -1393,14 +1403,19 @@ document.getElementById('print-cal-btn').addEventListener('click', () => {
   document.body.classList.remove('print-list-mode');
   window.print();
 });
-document.getElementById('print-list-btn').addEventListener('click', () => {
-  renderPrintList();
+function printList(onlyMonth) {
+  renderPrintList(onlyMonth);
   document.body.classList.add('print-list-mode');
   setTimeout(() => {
     window.print();
-    setTimeout(() => document.body.classList.remove('print-list-mode'), 500);
+    setTimeout(() => {
+      document.body.classList.remove('print-list-mode');
+      renderPrintList();
+    }, 500);
   }, 50);
-});
+}
+document.getElementById('print-list-btn').addEventListener('click', () => printList());
+document.getElementById('print-month-list-btn').addEventListener('click', () => printList(state.currentMonth));
 document.getElementById('filter-clear').addEventListener('click', () => {
   state.filter = null;
   renderTeamList();
