@@ -58,7 +58,9 @@ Busca el array `ALLOWED_EMAILS` y agrega o elimina el correo. Luego actualiza ta
 Busca la función `isAllowed()` y agrega o elimina el mismo correo de la lista.
 
 ### 3. Publicar reglas en Firebase Console
-Abre [Firebase Console](https://console.firebase.google.com/) → tu proyecto → **Firestore Database** → **Reglas** → pega el contenido actualizado de `firestore.rules` → **Publicar**.
+Abre [Firebase Console](https://console.firebase.google.com/) → tu proyecto → **Firestore Database** → **Reglas**, agrega el mismo correo en la lista de `isAllowed()` y presiona **Publicar**.
+
+> **No pegues este `firestore.rules` completo en la consola.** El proyecto Firebase es compartido con otros paneles (Monitoreo SEP, Déficit P02, Visor SAF/SPYCG, Nóminas BancoEstado) y las reglas publicadas tienen los bloques de todos. Este archivo solo trae el del calendario: pegarlo entero dejaría sin acceso a los demás. Edita solo la lista de correos.
 
 ### 4. Publicar cambios en GitHub Pages
 ```bash

@@ -142,6 +142,8 @@ Cualquier pestaña/usuario       Firestore Cloud
 | `fernando` | Fernando Saavedra |
 | `yessenia` | Yessenia Vilches |
 | `catalina` | Catalina Brito |
+| `javier` | Javier Ilabaca |
+| `barbara` | Barbara Urzua |
 
 ## Stack tecnológico
 
